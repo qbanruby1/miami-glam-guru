@@ -34,7 +34,7 @@ export function Academy() {
   return (
     <div className="view">
       <p className="kicker">The Academy</p>
-      <h1>Aveda Institute</h1>
+      <h1>Maison Biscayne Beauty Academy</h1>
       <p className="lede">
         Course notes are coming. The shelf is ready for your files and for the notes you write beside each course.
       </p>

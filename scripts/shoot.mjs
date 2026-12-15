@@ -69,7 +69,7 @@ if (budget.total !== '1200') {
 }
 
 await page.goto(`${base}/?preview=1&view=academy`, { waitUntil: 'networkidle0' })
-await page.waitForFunction(() => document.body.innerText.includes('Aveda Institute'))
+await page.waitForFunction(() => document.body.innerText.includes('Maison Biscayne Beauty Academy'))
 await page.waitForFunction(() => document.body.innerText.includes('101C.01 Healthy Body and Mind'))
 await page.waitForFunction(() => document.body.innerText.includes("Wood's Lamp"))
 await shot('academy')

@@ -46,7 +46,7 @@ The publishable Supabase key in `.env` is the client key. It is meant to ship in
 - Guide text is bundled for offline reading after install, and the screens stay behind sign-in.
 - Dossiers, vetting checklists, trip budgets, comparisons, personal notes, and Academy notes are saved per user in Supabase and cached in `localStorage` for offline edits. They sync when the phone is online again.
 - Academy uploads go to `academy/<user id>/<course>/<file>` in a private bucket. A tap creates a short-lived signed URL (two minutes). PDFs open in the browser. Presentations download. Files over 50 MB are refused.
-- Pivot Point and Aveda course files must never be committed or placed in `public/`.
+- Licensed school course files must never be committed or placed in `public/`.
 
 ## Offline and install
 
