@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/miami-glam-guru/sw.js', { scope: '/miami-glam-guru/' })})}
