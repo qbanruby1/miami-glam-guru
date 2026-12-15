@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#f6f3ee"/>
+  <path d="M12 46 V28 A20 20 0 0 1 52 28 V46" fill="none" stroke="#c5ccd3" stroke-width="1.4"/>
+  <path d="M16 46 V30 A16 16 0 0 1 48 30 V46" fill="none" stroke="#0b5f66" stroke-width="1"/>
+  <text x="32" y="40" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="15" letter-spacing="1" fill="#161616">MGG</text>
+  <path d="M22 44 H42" stroke="#e07a6a" stroke-width="1.2"/>
+</svg>
