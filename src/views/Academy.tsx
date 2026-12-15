@@ -7,7 +7,7 @@ import { useLibrary } from '../lib/library'
 import { formatBytes } from '../lib/money'
 import { isPdf, isPptx } from '../lib/paths'
 import { blankAcademyNote } from '../lib/records'
-import type { AcademyFile, AcademyNote } from '../lib/types'
+import type { AcademyFile, AcademyLink, AcademyNote } from '../lib/types'
 
 type Group = {
   category: string
@@ -16,6 +16,7 @@ type Group = {
     course: string
     sort: number
     files: AcademyFile[]
+    links: AcademyLink[]
   }[]
 }
 
@@ -26,8 +27,8 @@ export function Academy() {
   const [message, setMessage] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const groups = useMemo(
-    () => buildGroups(library.catalog, library.academyFiles, query),
-    [library.catalog, library.academyFiles, query],
+    () => buildGroups(library.catalog, library.academyFiles, library.academyLinks, query),
+    [library.catalog, library.academyFiles, library.academyLinks, query],
   )
   const studiedCount = library.catalog.filter((course) => noteFor(library.academyNotes, course)?.studied).length
 
@@ -86,6 +87,7 @@ export function Academy() {
                 category={group.category}
                 course={course.course}
                 files={course.files}
+                links={course.links}
                 query={query}
               />
             ))}
@@ -104,11 +106,13 @@ function CourseBlock({
   category,
   course,
   files,
+  links,
   query,
 }: {
   category: string
   course: string
   files: AcademyFile[]
+  links: AcademyLink[]
   query: string
 }) {
   const library = useLibrary()
@@ -189,6 +193,22 @@ function CourseBlock({
         ))}
       </ul>
       {openError ? <p className="form-error">{openError}</p> : null}
+      {links.length > 0 ? (
+        <section className="video-block" aria-label="Videos and lessons">
+          <h4>Videos &amp; lessons</h4>
+          <ul className="link-list">
+            {links.map((link) => (
+              <li key={link.id}>
+                <span className="link-title">{link.title}</span>
+                <a className="watch-btn" href={link.url} target="_blank" rel="noopener noreferrer">
+                  {link.kind === 'video' ? 'Watch' : 'Open'}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="account">Videos play in your school portal — sign in there once.</p>
+        </section>
+      ) : null}
       <details>
         <summary>Notes</summary>
         <div className="mode-switch">
@@ -309,12 +329,12 @@ function UploadPanel({
   )
 }
 
-function buildGroups(catalog: CatalogCourse[], files: AcademyFile[], query: string): Group[] {
+function buildGroups(catalog: CatalogCourse[], files: AcademyFile[], links: AcademyLink[], query: string): Group[] {
   const needle = query.trim().toLowerCase()
   const map = new Map<string, Group>()
   for (const course of catalog) {
     const group = map.get(course.category) ?? { category: course.category, sort: course.category_sort, courses: [] }
-    group.courses.push({ course: course.course, sort: course.course_sort, files: [] })
+    group.courses.push({ course: course.course, sort: course.course_sort, files: [], links: [] })
     map.set(course.category, group)
   }
   for (const file of files) {
@@ -325,16 +345,22 @@ function buildGroups(catalog: CatalogCourse[], files: AcademyFile[], query: stri
     }
     let course = group.courses.find((item) => item.course === file.course)
     if (!course) {
-      course = { course: file.course, sort: 999, files: [] }
+      course = { course: file.course, sort: 999, files: [], links: [] }
       group.courses.push(course)
     }
     course.files.push(file)
+  }
+  for (const link of links) {
+    const course = map.get(link.category)?.courses.find((item) => item.course === link.course)
+    if (course) course.links.push(link)
   }
   const groups = [...map.values()]
     .map((group) => ({
       ...group,
       courses: group.courses
-        .map((course) => ({ ...course, files: [...course.files].sort((a, b) => a.sort - b.sort || a.title.localeCompare(b.title)) }))
+        .map((course) => ({ ...course, files: [...course.files].sort((a, b) => a.sort - b.sort || a.title.localeCompare(b.title)),
+          links: [...course.links].sort((a, b) => a.sort - b.sort || a.title.localeCompare(b.title)),
+        }))
         .sort((a, b) => a.sort - b.sort || a.course.localeCompare(b.course)),
     }))
     .sort((a, b) => a.sort - b.sort || a.category.localeCompare(b.category))
@@ -344,7 +370,10 @@ function buildGroups(catalog: CatalogCourse[], files: AcademyFile[], query: stri
       ...group,
       courses: group.courses.filter((course) => {
         if (group.category.toLowerCase().includes(needle) || course.course.toLowerCase().includes(needle)) return true
-        return course.files.some((file) => file.title.toLowerCase().includes(needle))
+        return (
+          course.files.some((file) => file.title.toLowerCase().includes(needle)) ||
+          course.links.some((link) => link.title.toLowerCase().includes(needle))
+        )
       }),
     }))
     .filter((group) => group.courses.length > 0)

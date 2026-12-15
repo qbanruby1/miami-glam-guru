@@ -116,6 +116,16 @@ export type AcademyFile = {
   created_at: string
 }
 
+export type AcademyLink = {
+  id: string
+  category: string
+  course: string
+  title: string
+  url: string
+  kind: string
+  sort: number
+}
+
 export type CacheBlob = {
   procedure_dossiers: Dossier[]
   provider_vettings: Vetting[]

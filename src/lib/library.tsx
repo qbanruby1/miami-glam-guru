@@ -19,7 +19,7 @@ import {
   upsertById,
 } from './records'
 import { supabase } from './supabase'
-import type { AcademyFile, AcademyNote, CacheBlob, Dossier, PersonalNote, TripBudget, ValueComparison, Vetting } from './types'
+import type { AcademyFile, AcademyLink, AcademyNote, CacheBlob, Dossier, PersonalNote, TripBudget, ValueComparison, Vetting } from './types'
 
 type Phase = 'local' | 'syncing' | 'synced' | 'offline' | 'error'
 
@@ -38,6 +38,7 @@ type LibraryValue = {
   notes: PersonalNote[]
   academyNotes: AcademyNote[]
   academyFiles: AcademyFile[]
+  academyLinks: AcademyLink[]
   saveDossier: (row: Dossier) => void
   saveVetting: (row: Vetting) => void
   saveBudget: (row: TripBudget) => void
@@ -56,6 +57,23 @@ type LibraryValue = {
   ) => Promise<{ ok: string[]; errors: string[] }>
   openAcademyFile: (file: AcademyFile) => Promise<OpenResult>
   removeAcademyFile: (file: AcademyFile) => Promise<void>
+}
+
+function linksKey(userId: string): string {
+  return `mgg.links.v1.${userId}`
+}
+
+function loadLinks(userId: string): AcademyLink[] {
+  try {
+    const raw = localStorage.getItem(linksKey(userId))
+    const parsed: unknown = raw ? JSON.parse(raw) : []
+    if (!Array.isArray(parsed)) return []
+    return parsed
+      .filter((row): row is AcademyLink => Boolean(row) && typeof row === 'object' && typeof (row as AcademyLink).url === 'string')
+      .filter((row) => row.url.startsWith('https://'))
+  } catch {
+    return []
+  }
 }
 
 const LibraryContext = createContext<LibraryValue | null>(null)
@@ -80,6 +98,7 @@ export function LibraryProvider({
   const cacheRef = useRef<CacheBlob>(loadCache(userId))
   const [cache, setCache] = useState<CacheBlob>(cacheRef.current)
   const [catalog, setCatalog] = useState<CatalogCourse[]>(CATALOG)
+  const [academyLinks, setAcademyLinks] = useState<AcademyLink[]>(() => loadLinks(userId))
   const [phase, setPhase] = useState<Phase>(signedIn && navigator.onLine ? 'syncing' : 'local')
   const [syncError, setSyncError] = useState<string | null>(null)
   const queue = useRef(Promise.resolve())
@@ -198,6 +217,31 @@ export function LibraryProvider({
     )
   }
 
+  async function pullLinks() {
+    const { data, error } = await supabase
+      .from('academy_links')
+      .select('id, category, course, title, url, kind, sort')
+      .order('sort')
+    if (error || !data) return
+    const rows = data
+      .map((row) => ({
+        id: String(row.id),
+        category: String(row.category),
+        course: String(row.course),
+        title: String(row.title),
+        url: String(row.url),
+        kind: String(row.kind),
+        sort: Number(row.sort),
+      }))
+      .filter((row) => row.url.startsWith('https://'))
+    setAcademyLinks(rows)
+    try {
+      localStorage.setItem(linksKey(userId), JSON.stringify(rows))
+    } catch {
+      // Links are re-fetched on the next sync if the device copy cannot be saved.
+    }
+  }
+
   async function fullSync() {
     if (!signedIn) {
       setPhase('local')
@@ -222,6 +266,7 @@ export function LibraryProvider({
       }
       await pullAll()
       await pullCatalog()
+      await pullLinks()
       setPhase('synced')
     } catch (reason) {
       setSyncError(reason instanceof Error ? reason.message : 'Could not sync.')
@@ -290,6 +335,7 @@ export function LibraryProvider({
       notes: cache.personal_notes,
       academyNotes: cache.academy_notes,
       academyFiles: cache.academy_files,
+      academyLinks,
       saveDossier: (row) => saveRow('procedure_dossiers', row),
       saveVetting: (row) => saveRow('provider_vettings', row),
       saveBudget: (row) => saveRow('trip_budgets', row),
@@ -307,7 +353,7 @@ export function LibraryProvider({
     }),
     // save helpers close over the latest cache ref.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [cache, catalog, phase, syncError, signedIn, userId],
+    [cache, catalog, academyLinks, phase, syncError, signedIn, userId],
   )
 
   async function uploadFiles(course: CatalogCourse, files: File[], onProgress: (message: string) => void) {
