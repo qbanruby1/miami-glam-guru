@@ -684,3 +684,91 @@ mark { background: var(--mint); color: #111111; }
 .disclaimer { border-top: 3px solid var(--comic); }
 .link-row a, .markdown a { color: var(--aqua); font-weight: 600; }
 
+
+/* =====================================================================
+   Responsive layout: phone, tablet, desktop (Dec 18, 2026)
+   ===================================================================== */
+.gate form.card { width: 100%; }
+img { height: auto; }
+.crest.pop-emblem img { height: 100%; }
+
+/* Small phones */
+@media (max-width: 360px) {
+  .gate .crest.hero-emblem, .home-hero .crest.hero-emblem { width: 200px !important; height: 200px !important; }
+  .view { padding-left: 14px; padding-right: 14px; }
+}
+
+/* Tablet and up */
+@media (min-width: 700px) {
+  .gate, .app-shell { width: min(760px, 100%); }
+  .bottom-nav { width: min(760px, 100vw); }
+  .gate { padding-left: 32px; padding-right: 32px; }
+  .view { padding-left: 28px; padding-right: 28px; }
+  .topbar { padding-left: 28px; padding-right: 28px; }
+  .disclaimer { margin-left: 28px; margin-right: 28px; }
+  .gate .disclaimer { margin-left: 0; margin-right: 0; }
+  .gate .crest.hero-emblem { width: 300px !important; height: 300px !important; }
+  .home-hero .crest.hero-emblem { width: 280px !important; height: 280px !important; }
+  .gate form.card { width: min(460px, 100%); padding: 26px; }
+  .action-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .action-grid button { min-height: 104px; }
+  .tool-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .tool-list button { min-height: 120px; }
+  .record-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .category {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+  }
+  .category > header { grid-column: 1 / -1; }
+  .category > .course { margin-top: 0; }
+  h1 { font-size: clamp(48px, 7vw, 64px); }
+  .card, .course { padding: 22px; }
+}
+
+/* Desktop */
+@media (min-width: 1100px) {
+  .gate, .app-shell { width: min(1120px, 100%); }
+  .bottom-nav { width: min(1120px, 100vw); }
+  .view { padding-left: 36px; padding-right: 36px; }
+  .topbar { padding-left: 36px; padding-right: 36px; }
+  .disclaimer { margin-left: 36px; margin-right: 36px; }
+  .gate .disclaimer { margin-left: 0; margin-right: 0; max-width: 640px; }
+  .gate .crest.hero-emblem { width: 340px !important; height: 340px !important; }
+  .home-hero .crest.hero-emblem { width: 320px !important; height: 320px !important; }
+  .gate form.card { width: min(480px, 100%); }
+  .category {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+  }
+  .category > header { grid-column: 1 / -1; }
+  .category > .course { margin-top: 0; }
+  .tool-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .bottom-nav button { font-size: 19px; }
+  .verbatim, .markdown { max-width: 78ch; }
+}
+
+
+/* Desktop home: hero beside the greeting so the Concierge actions sit above the fold */
+@media (min-width: 1100px) {
+  .view:has(> .home-hero) {
+    display: grid;
+    grid-template-columns: 360px minmax(0, 1fr);
+    column-gap: 40px;
+    align-items: start;
+  }
+  .view:has(> .home-hero) > .home-hero { grid-column: 1; grid-row: 1 / span 5; align-self: center; }
+  .view:has(> .home-hero) > h1,
+  .view:has(> .home-hero) > .date-line,
+  .view:has(> .home-hero) > .account,
+  .view:has(> .home-hero) > .deco-rule,
+  .view:has(> .home-hero) > .tagline { grid-column: 2; }
+  .view:has(> .home-hero) > h1 { margin-top: 8px; }
+  .view:has(> .home-hero) > .deco-rule { margin-left: 0; }
+  .view:has(> .home-hero) > section { grid-column: 1 / -1; }
+  .view:has(> .home-hero) > section.stack { margin-top: 18px; }
+}
+
