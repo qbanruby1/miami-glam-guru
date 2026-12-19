@@ -43,7 +43,7 @@ export function Shell({ email }: { email: string | null }) {
         Skip to content
       </a>
       <header className="topbar">
-        <Monogram size={46} />
+        <Monogram size={52} />
         <div>
           <p className="wordmark small">Miami Glam Guru</p>
           <SyncNote phase={phase} error={syncError} />

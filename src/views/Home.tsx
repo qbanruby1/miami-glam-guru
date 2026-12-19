@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Monogram } from '../components/Monogram'
 import { useGuide } from '../content/useGuide'
 import { grades, priceLines, regulatoryLines, requireLine } from '../content/reference'
 import { editorialDate, greeting } from '../lib/greeting'
@@ -37,7 +38,10 @@ export function Home({
 
   return (
     <div className="view">
-      <p className="kicker">{date.weekday}</p>
+      <div className="home-hero">
+        <Monogram size={220} hero />
+        <p className="kicker">{date.weekday}</p>
+      </div>
       <h1>
         {greeting()},
         <br />

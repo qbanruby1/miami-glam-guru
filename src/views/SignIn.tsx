@@ -65,7 +65,7 @@ export function SignIn() {
 
   return (
     <main className="gate">
-      <Monogram size={112} />
+      <Monogram size={248} hero />
       <p className="kicker">Members only</p>
       <h1>Private Client Access</h1>
       <p className="wordmark">Miami Glam Guru</p>

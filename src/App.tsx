@@ -19,7 +19,7 @@ export function App() {
 function Splash() {
   return (
     <div className="gate">
-      <Monogram size={96} />
+      <Monogram size={200} hero />
       <p className="kicker">Miami Glam Guru</p>
     </div>
   )

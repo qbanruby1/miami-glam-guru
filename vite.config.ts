@@ -10,7 +10,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'icons/*.png'],
+      includeAssets: ['icons/*.png'],
       manifest: {
         name: 'Miami Glam Guru',
         short_name: 'MGG',
@@ -20,26 +20,26 @@ export default defineConfig({
         dir: 'ltr',
         display: 'standalone',
         orientation: 'portrait',
-        background_color: '#f6f3ee',
-        theme_color: '#f6f3ee',
+        background_color: '#fffaf3',
+        theme_color: '#fffaf3',
         start_url: './',
         scope: './',
         id: './',
         icons: [
           {
-            src: 'icons/icon-192.png',
+            src: 'icons/icon-192.png?v=popdeco1',
             sizes: '192x192',
             type: 'image/png',
             purpose: 'any',
           },
           {
-            src: 'icons/icon-512.png',
+            src: 'icons/icon-512.png?v=popdeco1',
             sizes: '512x512',
             type: 'image/png',
             purpose: 'any',
           },
           {
-            src: 'icons/icon-maskable-512.png',
+            src: 'icons/icon-maskable-512.png?v=popdeco1',
             sizes: '512x512',
             type: 'image/png',
             purpose: 'maskable',

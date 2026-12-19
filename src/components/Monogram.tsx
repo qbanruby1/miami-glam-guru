@@ -1,22 +1,19 @@
-export function Monogram({ size = 72 }: { size?: number }) {
+// Pop Art meets Miami Art Deco opening emblem: the spa illustration.
+export function Monogram({ size = 72, hero = false }: { size?: number; hero?: boolean }) {
   return (
-    <span className="crest" style={{ width: size, height: size }} aria-hidden="true">
-      <svg viewBox="0 0 80 80">
-        <path d="M14 58 V36 A26 26 0 0 1 66 36 V58" fill="none" stroke="currentColor" strokeWidth="1" />
-        <path d="M20 58 V38 A20 20 0 0 1 60 38 V58" fill="none" stroke="#e07a6a" strokeWidth="0.8" />
-        <text
-          x="40"
-          y="48"
-          textAnchor="middle"
-          fontFamily="Playfair Display, Georgia, serif"
-          fontSize="16"
-          letterSpacing="1.4"
-          fill="currentColor"
-        >
-          MGG
-        </text>
-      </svg>
-      <span className="sheen" />
+    <span
+      className={hero ? 'crest pop-emblem hero-emblem' : 'crest pop-emblem'}
+      style={{ width: size, height: size }}
+      aria-hidden="true"
+    >
+      <img
+        src="./pop-art-spa-hero.png"
+        width={size}
+        height={size}
+        alt=""
+        decoding="async"
+        draggable={false}
+      />
     </span>
   )
 }
