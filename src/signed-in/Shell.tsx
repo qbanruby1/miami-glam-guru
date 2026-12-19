@@ -1,17 +1,19 @@
 import { useEffect, useState } from 'react'
 import { Monogram } from '../components/Monogram'
 import { Disclaimer, SyncNote } from '../components/ui'
+import type { ConciergePlan } from '../lib/concierge'
 import { useLibrary } from '../lib/library'
 import { supabase } from '../lib/supabase'
 import { Academy } from '../views/Academy'
-import { Atelier } from '../views/Atelier'
-import { Guide } from '../views/Guide'
-import { Home } from '../views/Home'
-import { applyTheme, currentTheme, NAV, readRoute, writeRoute, type Route, type Tool, type View } from './nav'
+import { Concierge } from '../views/Concierge'
+import { Plans } from '../views/Plans'
+import { applyTheme, currentTheme, NAV, readRoute, writeRoute, type Route, type View } from './nav'
 
-export function Shell({ email }: { email: string | null }) {
+export function Shell({ email: _email }: { email: string | null }) {
   const [route, setRoute] = useState<Route>(() => readRoute())
   const [theme, setTheme] = useState<'light' | 'dark'>(() => currentTheme())
+  const [seedPlan, setSeedPlan] = useState<ConciergePlan | null>(null)
+  const [plansTick, setPlansTick] = useState(0)
   const { phase, syncError } = useLibrary()
 
   useEffect(() => {
@@ -20,20 +22,9 @@ export function Shell({ email }: { email: string | null }) {
     return () => window.removeEventListener('popstate', onPop)
   }, [])
 
-  useEffect(() => {
-    const onFocus = (event: FocusEvent) => {
-      const target = event.target
-      if (!(target instanceof HTMLElement)) return
-      if (!target.matches('input, textarea, select')) return
-      window.setTimeout(() => target.scrollIntoView({ block: 'center', behavior: 'smooth' }), 180)
-    }
-    document.addEventListener('focusin', onFocus)
-    return () => document.removeEventListener('focusin', onFocus)
-  }, [])
-
-  function go(view: View, tool: Tool | null = null) {
-    writeRoute(view, tool)
-    setRoute({ view, tool: view === 'atelier' ? tool : null })
+  function go(view: View) {
+    writeRoute(view)
+    setRoute({ view })
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
@@ -72,9 +63,22 @@ export function Shell({ email }: { email: string | null }) {
         </div>
       </header>
       <main id="content">
-        {route.view === 'concierge' ? <Home email={email} go={go} /> : null}
-        {route.view === 'edit' ? <Guide /> : null}
-        {route.view === 'atelier' ? <Atelier tool={route.tool} openTool={(tool) => go('atelier', tool)} back={() => go('atelier', null)} /> : null}
+        {route.view === 'concierge' ? (
+          <Concierge
+            seedPlan={seedPlan}
+            onClearSeed={() => setSeedPlan(null)}
+            onPlanSaved={() => setPlansTick((n) => n + 1)}
+          />
+        ) : null}
+        {route.view === 'plans' ? (
+          <Plans
+            refreshTick={plansTick}
+            onOpenInConcierge={(plan) => {
+              setSeedPlan(plan)
+              go('concierge')
+            }}
+          />
+        ) : null}
         {route.view === 'academy' ? <Academy /> : null}
       </main>
       <Disclaimer />
