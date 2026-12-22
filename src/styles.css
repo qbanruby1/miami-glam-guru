@@ -1405,3 +1405,65 @@ img { height: auto; }
 @media (min-width: 700px) {
   .scan-view { max-width: 720px; margin: 0 auto; width: 100%; }
 }
+
+/* Photo Scan layout fix (Dec 22, 2026): keep the notes, Analyze button and result clear of the fixed bottom nav */
+html { scroll-padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
+.app-shell:has(.scan-view) { padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
+.scan-view .scan-analyze,
+.scan-view .scan-notes,
+.scan-view .scan-result,
+.scan-view .scan-result-actions,
+.scan-view .setup-banner,
+.scan-view .scan-thinking {
+  scroll-margin-bottom: calc(110px + env(safe-area-inset-bottom));
+}
+/* Size the photo frame from the viewport height so the button sits above the nav on first view */
+.scan-preview, .scan-placeholder {
+  width: min(100%, 360px, max(170px, calc((100dvh - 600px) * 0.8)));
+}
+@media (max-width: 699px) {
+  .scan-preview, .scan-placeholder { width: min(100%, 360px, max(120px, calc((100dvh - 640px) * 0.8))); }
+  .scan-card { gap: 10px; }
+}
+@media (max-width: 699px) and (max-height: 760px) {
+  .scan-header .scan-sub { display: none; }
+  .scan-view { gap: 10px; }
+}
+/* Short screens: put the photo beside the controls instead of stacking them */
+@media (max-height: 760px) and (min-width: 600px) {
+  .scan-card {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    column-gap: 16px;
+    row-gap: 10px;
+    align-items: center;
+  }
+  .scan-card > .scan-preview, .scan-card > .scan-placeholder {
+    grid-column: 1;
+    grid-row: 1 / span 4;
+    width: 100%;
+    max-width: 300px;
+    max-height: max(120px, calc(100dvh - 300px));
+    aspect-ratio: 4 / 5;
+  }
+  .scan-card > .scan-buttons, .scan-card > .scan-notes, .scan-card > .scan-analyze, .scan-card > .scan-fineprint { grid-column: 2; }
+  .scan-buttons .btn { padding-left: 6px; padding-right: 6px; }
+}
+@media (max-height: 760px) {
+  .scan-header .scan-sub { font-size: 14px; }
+  .scan-title { font-size: clamp(30px, 6vw, 42px); }
+}
+/* Very short screens (for example a phone held sideways): tighten the header */
+@media (max-height: 520px) {
+  .scan-view { gap: 8px; }
+  .scan-header .scan-sub { display: none; }
+  .scan-title { font-size: 28px; margin: 0; }
+  .scan-card { padding: 12px; }
+  .scan-buttons .btn, .scan-analyze { min-height: 42px; }
+  .scan-notes summary { min-height: 36px; }
+}
+@media (max-height: 520px) {
+  .app-shell:has(.scan-view) .topbar { padding-top: 6px; padding-bottom: 6px; }
+  .scan-header .kicker { display: none; }
+  .scan-card { row-gap: 6px; }
+  .scan-fineprint { font-size: 11px; }
+}
