@@ -1,11 +1,12 @@
-export type View = 'concierge' | 'plans' | 'academy'
+export type View = 'concierge' | 'scan' | 'plans' | 'academy'
 
 export type Route = { view: View }
 
 export function readRoute(): Route {
   const params = new URLSearchParams(window.location.search)
   const viewParam = params.get('view')
-  const view: View = viewParam === 'plans' || viewParam === 'academy' ? viewParam : 'concierge'
+  const view: View =
+    viewParam === 'plans' || viewParam === 'academy' || viewParam === 'scan' ? viewParam : 'concierge'
   return { view }
 }
 
@@ -19,6 +20,7 @@ export function writeRoute(view: View) {
 
 export const NAV: { view: View; label: string }[] = [
   { view: 'concierge', label: 'Concierge' },
+  { view: 'scan', label: 'Photo Scan' },
   { view: 'plans', label: 'My Plans' },
   { view: 'academy', label: 'Academy' },
 ]

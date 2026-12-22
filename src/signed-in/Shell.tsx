@@ -6,6 +6,7 @@ import { useLibrary } from '../lib/library'
 import { supabase } from '../lib/supabase'
 import { Academy } from '../views/Academy'
 import { Concierge } from '../views/Concierge'
+import { PhotoScan } from '../views/PhotoScan'
 import { Plans } from '../views/Plans'
 import { applyTheme, currentTheme, NAV, readRoute, writeRoute, type Route, type View } from './nav'
 
@@ -69,6 +70,9 @@ export function Shell({ email: _email }: { email: string | null }) {
             onClearSeed={() => setSeedPlan(null)}
             onPlanSaved={() => setPlansTick((n) => n + 1)}
           />
+        ) : null}
+        {route.view === 'scan' ? (
+          <PhotoScan onPlanSaved={() => setPlansTick((n) => n + 1)} onOpenPlans={() => go('plans')} />
         ) : null}
         {route.view === 'plans' ? (
           <Plans

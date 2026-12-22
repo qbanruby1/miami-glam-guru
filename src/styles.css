@@ -1341,3 +1341,67 @@ img { height: auto; }
     font-size: 15px;
   }
 }
+
+/* Photo Scan */
+.scan-view { display: grid; gap: 16px; }
+.scan-header { display: grid; gap: 4px; }
+.scan-title { font-size: clamp(34px, 8vw, 52px); margin: 2px 0 4px; line-height: 1.02; }
+.scan-sub { margin: 0; font-size: 15px; color: var(--muted); max-width: 60ch; }
+.scan-card {
+  display: grid;
+  gap: 14px;
+  border-top: 5px solid var(--aqua-pop);
+  justify-items: stretch;
+}
+.scan-preview, .scan-placeholder {
+  width: min(100%, 360px);
+  aspect-ratio: 4 / 5;
+  margin: 0 auto;
+  border-radius: 10px;
+  border: 3px solid var(--comic);
+  box-shadow: 5px 5px 0 var(--pink);
+  overflow: hidden;
+  background: var(--aqua-soft);
+}
+.scan-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.scan-placeholder {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 14px;
+  box-shadow: 5px 5px 0 var(--aqua-pop);
+}
+.scan-placeholder-icon { font-size: 54px; line-height: 1; color: var(--pink); }
+.scan-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.scan-buttons .btn, .scan-analyze { min-height: 48px; }
+.scan-notes summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--aqua);
+}
+.scan-notes textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 2px solid var(--comic);
+  border-radius: 6px;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 15px;
+  background: var(--paper);
+  color: var(--ink);
+  resize: vertical;
+}
+.scan-fineprint { margin: 0; font-size: 12px; color: var(--muted); text-align: center; }
+.scan-thinking { border-left: 5px solid var(--pink); }
+.scan-result { display: grid; gap: 12px; border-top: 5px solid var(--pink); }
+.scan-result-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 8px; border-top: 2px dashed var(--comic); }
+@media (min-width: 700px) {
+  .scan-view { max-width: 720px; margin: 0 auto; width: 100%; }
+}
